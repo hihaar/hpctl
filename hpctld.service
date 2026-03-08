@@ -1,0 +1,15 @@
+[Unit]
+Description=HP Hardware Control Daemon
+After=multi-user.target nvidia-powerd.service
+Wants=multi-user.target nvidia-powerd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/hihaar/hpctl/hpctld.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

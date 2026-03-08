@@ -1,0 +1,16 @@
+[Unit]
+Description=NVIDIA Power Management Daemon
+After=multi-user.target
+Before=hpctld.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir -p /var/log/nvtopps
+ExecStart=/usr/bin/nvidia-powerd
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
