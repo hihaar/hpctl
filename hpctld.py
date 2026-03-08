@@ -5,7 +5,7 @@ hpctld - HP Control Daemon for Linux (HP OMEN series)
 Provides fan scheduling (profile-based or fixed RPM) and performance control
 (fan mode, GPU power unlock, CPU TDP) via a Unix domain socket.
 
-Must run as root (for acpi_call / WMI BIOS access).
+Must run as root.
 """
 
 import json

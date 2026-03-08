@@ -1,6 +1,6 @@
 """
 Hardware monitoring: CPU/GPU temperatures, fan speeds, GPU power.
-All reads are non-privileged (hwmon sysfs + nvidia-smi).
+All reads are non-privileged.
 """
 
 import os
@@ -43,7 +43,7 @@ _cpu_temp_path: Optional[str] = None
 
 
 def get_cpu_temp() -> float:
-    """Return CPU Package temperature in °C."""
+    """Return CPU Package temperature in C."""
     global _cpu_temp_path
     if _cpu_temp_path is None:
         _cpu_temp_path = _find_coretemp_package()
@@ -57,7 +57,7 @@ def get_cpu_temp() -> float:
 
 
 # ---------------------------------------------------------------------------
-# GPU temperature and power (nvidia-smi)
+# GPU temperature and power
 # ---------------------------------------------------------------------------
 
 def get_gpu_info() -> dict:
@@ -149,7 +149,7 @@ def set_gpu_clock_limit(max_mhz: int) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Fan speeds (hp_wmi hwmon sysfs) — read-only, no root needed
+# Fan speeds
 # ---------------------------------------------------------------------------
 
 def _find_hp_hwmon() -> Optional[str]:

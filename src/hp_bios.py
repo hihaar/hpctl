@@ -1,8 +1,7 @@
 """
 HP BIOS WMI interface for Linux.
 
-Uses /proc/acpi/call (acpi_call kernel module) to send commands to the
-HP BIOS via the WMI GUID 5FB7F034-2C63-45E9-BE91-3D44E2C707E4 (object_id=AA).
+Uses /proc/acpi/call (acpi_call kernel module) to send commands to the HP BIOS
 
 The BIOS command structure mirrors what OmenSuperHub uses on Windows:
   struct bios_args {
@@ -24,11 +23,11 @@ from typing import Optional
 
 log = logging.getLogger(__name__)
 
-SECU = 0x55434553          # Signature bytes 'SECU' as little-endian uint32
-BIOS_CMD  = 0x20008        # Standard BIOS command
-LIGHT_CMD = 0x20009        # Lighting/backlight command
+SECU = 0x55434553          # Signature bytes 'SECU'
+BIOS_CMD  = 0x20008        # for Standard BIOS command
+LIGHT_CMD = 0x20009        # for Lighting/backlight command
 
-# Command type constants (mirror OmenSuperHub OmenHardware.cs)
+# Command type constants
 CMD_GET_FAN_COUNT   = 0x10
 CMD_SET_FAN_MODE    = 0x1A  # data[0]=0xFF, data[1]=0x31(turbo)/0x30(balanced)
 CMD_SET_GPU_POWER   = 0x22  # data=[ctgp_en, db_en, 0x01, 0x00]
@@ -212,8 +211,8 @@ def set_max_fan(on: bool) -> bool:
 def set_fan_mode(turbo: bool) -> bool:
     """
     Set fan/performance mode.
-    turbo=True  → 0x31 (performance/turbo, 狂暴模式)
-    turbo=False → 0x30 (balanced,          平衡模式)
+    turbo=True  → 0x31 (performance)
+    turbo=False → 0x30 (balanced)
     """
     mode = 0x31 if turbo else 0x30
     return call_bios(CMD_SET_FAN_MODE, bytes([0xFF, mode]), out_size=0) is not None
@@ -225,6 +224,7 @@ def set_gpu_power(ctgp: bool, db: bool) -> bool:
     max  → ctgp=True,  db=True   (0x01,0x01,0x01,0x00)
     med  → ctgp=True,  db=False  (0x01,0x00,0x01,0x00)
     min  → ctgp=False, db=False  (0x00,0x00,0x01,0x00)
+    fan_mode set to performance to make this work.
     """
     return call_bios(CMD_SET_GPU_POWER,
                      bytes([0x01 if ctgp else 0x00,

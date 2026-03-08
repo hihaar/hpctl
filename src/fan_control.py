@@ -1,7 +1,7 @@
 """
 Fan profile loading and temperature-to-fan-speed interpolation.
 
-Profile file format (CSV, matches OmenSuperHub):
+Profile file format (CSV):
   CPU,Fan1,Fan2,GPU,Fan1,Fan2
   30,0,0,20,0,0
   50,1600,1900,40,1600,1900
